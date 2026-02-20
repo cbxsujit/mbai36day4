@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBAI Day 4 – Organise Your Culture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Overpass:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #DC2626;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Overpass', sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .bebas {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* Header */
+        .header {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--red);
+        }
+
+        .header-meta {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .header h1 span {
+            color: var(--red);
+        }
+
+        .header-subtitle {
+            font-size: 1rem;
+            color: var(--gray-300);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-900);
+            border-bottom: 1px solid var(--gray-800);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .nav-btn.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: var(--white);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--red);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, var(--gray-900), var(--black));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: 0.5rem;
+            left: 1rem;
+            font-size: 4rem;
+            color: var(--red);
+            opacity: 0.5;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+
+        .quote-author {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            padding-left: 2rem;
+        }
+
+        /* Feature Box */
+        .feature-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .feature-box:hover {
+            border-color: var(--red);
+            transform: translateY(-2px);
+        }
+
+        .feature-box .icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-box h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box p {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+
+        /* Building Block */
+        .block {
+            background: var(--white);
+            border-left: 4px solid var(--red);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .block h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .block p {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* FISH Box */
+        .fish-box {
+            background: linear-gradient(135deg, var(--red), #b91c1c);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .fish-box h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fish-box p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Chat Insight */
+        .chat-insight {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+        }
+
+        .chat-insight strong {
+            color: #B45309;
+        }
+
+        /* Links Section */
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-bottom: 0.75rem;
+        }
+
+        .link-card:hover {
+            background: var(--red);
+        }
+
+        .link-card .icon {
+            font-size: 1.5rem;
+        }
+
+        .link-card .text {
+            flex: 1;
+        }
+
+        .link-card .title {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .link-card .url {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* Action Item */
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .action-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--red);
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .action-text {
+            flex: 1;
+        }
+
+        .action-text strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-text span {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+
+        /* Participant Grid */
+        .participant-tag {
+            display: inline-block;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 0.25rem;
+        }
+
+        /* CRM Preview */
+        .crm-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--gray-50);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .crm-feature .check {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 span {
+            color: var(--red);
+        }
+
+        .section-header p {
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF2F2, #FFF);
+            border: 2px solid var(--red);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-brand {
+            color: var(--red);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header { padding: 1.5rem 1rem; }
+            .main { padding: 1rem; }
+            .card { padding: 1rem; }
+            .quote-box { padding: 1.5rem; }
+            .quote-text { font-size: 1rem; padding-left: 1rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section.active {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: var(--gray-100);
+        }
+
+        .accordion-content {
+            padding: 1rem 1.25rem;
+            display: none;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        .accordion-item.open .accordion-content {
+            display: block;
+        }
+
+        .accordion-item.open .accordion-header {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        /* Tag */
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--red);
+            color: var(--white);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <p class="header-meta">MBAI Batch 36 · Day 4 · 19 February 2026 · Trainer: Sanjeev Jain · Tech Lead: Sujit Bhattacharjee</p>
+        <h1>Organise Your <span>Culture</span></h1>
+        <p class="header-subtitle">Build trust, inspire teams, and create lasting success through an amazing company culture</p>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-value">Day 4</div>
+            <div class="stat-label">Session</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">PPP</div>
+            <div class="stat-label">2nd Pillar</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">Physical</div>
+            <div class="stat-label">@ Radisson</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">100+</div>
+            <div class="stat-label">Attended</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <button class="nav-btn active" onclick="showSection('culture')">🏛️ Culture</button>
+            <button class="nav-btn" onclick="showSection('blocks')">🧱 Building Blocks</button>
+            <button class="nav-btn" onclick="showSection('fish')">🐟 FISH Philosophy</button>
+            <button class="nav-btn" onclick="showSection('stories')">📖 Stories</button>
+            <button class="nav-btn" onclick="showSection('vibe')">💻 Vibe Coding</button>
+            <button class="nav-btn" onclick="showSection('crm')">📊 CRM Preview</button>
+            <button class="nav-btn" onclick="showSection('actions')">✅ Actions</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Culture Section -->
+        <div id="culture" class="section active">
+            <div class="quote-box">
+                <p class="quote-text">"People can copy your products, plan and strategy but they can't copy your culture. So, Culture is the ultimate USP"</p>
+                <p class="quote-author">— Sanjeev Jain, Day 4 Opening</p>
+            </div>
+
+            <div class="section-header">
+                <h2>Why <span>Culture</span> Matters</h2>
+                <p>Culture = Beliefs that drive your thoughts and actions. It's the invisible force that shapes every decision in your organization.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3>People Problems You Face</h3>
+                    </div>
+                    <div class="block">
+                        <h4>💼 Hiring & Retention</h4>
+                        <p>"लोग कामचोर हैं, कोई टिकने को तैयार नहीं!"<br>"अच्छे लोग मिलते ही नहीं, और जो अच्छे हैं वो टिकते नहीं।"</p>
+                    </div>
+                    <div class="block">
+                        <h4>📚 Training</h4>
+                        <p>"जिसे ट्रेन करता हूं, वही भाग जाता है।"<br>"अगर इनको ज़्यादा ट्रेन कर दूं, तो ये अपना धंधा शुरू कर लेंगे।"</p>
+                    </div>
+                    <div class="block">
+                        <h4>🎓 Skill & Attitude</h4>
+                        <p>"मैंने तो सारे गधे पाल रखे हैं। कहां से IIT/IIM के बंदे रखूं?"<br>"लोग कुछ भी नया सीखना नहीं चाहते।"</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💡</div>
+                        <h3>The Solution: Culture</h3>
+                    </div>
+                    <p style="margin-bottom: 1rem; color: var(--gray-600);">Your products, your knowledge is getting obsolete more quickly than you can imagine! But <strong>Culture never gets obsolete.</strong></p>
+                    
+                    <div class="highlight-box" style="margin: 1rem 0;">
+                        <h3>0.01% Secret</h3>
+                        <p>99.9% companies don't have a Culture Creation Plan.<br>The 0.01% who have this are all <strong>unicorns!</strong></p>
+                    </div>
+                    
+                    <div class="chat-insight">
+                        <strong>Murali Krishna (Chat):</strong> "People Don't Leave Companies, They Leave Their Bosses" — HR concept that ties directly to culture and leadership.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">📐 Culture + Strategy = Success</h3>
+                <div class="grid grid-3">
+                    <div class="feature-box">
+                        <div class="icon">🎯</div>
+                        <h4>Median Culture + OKR Strategy</h4>
+                        <p>= SUCCESS. Culture trumps strategy every time.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🚀</div>
+                        <h4>Clear Purpose</h4>
+                        <p>Drives 30% faster growth when defined and communicated.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">💎</div>
+                        <h4>Good People = Assets</h4>
+                        <p>Rest are liabilities. Invest in people who fit your culture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Building Blocks Section -->
+        <div id="blocks" class="section">
+            <div class="section-header">
+                <h2>Culture <span>Building Blocks</span></h2>
+                <p>Eight essential components that create and sustain an amazing company culture.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <!-- Block 1: Clear Purpose -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3>1. Clear Purpose</h3>
+                    </div>
+                    <p><strong>The "WHY" behind everything.</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-600);">Are your people breaking stones? OR Building a Temple? When people understand WHY they work, engagement skyrockets.</p>
+                    <div class="chat-insight">
+                        <strong>Tool Available:</strong> Purpose Creator — AI-powered purpose statement generator at purpose-master-890454934594.us-west1.run.app
+                    </div>
+                </div>
+
+                <!-- Block 2: Core Values -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📜</div>
+                        <h3>2. Core Values</h3>
+                    </div>
+                    <p><strong>Core Values = Sanskars for your company.</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-600);">Basic operating principles that guide daily behaviors and decision-making. Your company DNA that defines who you are.</p>
+                    <div class="chat-insight">
+                        <strong>Tool Available:</strong> Core Values Creator — Generate values based on your input at core-values-creator-890454934594.us-west1.run.app
+                    </div>
+                </div>
+
+                <!-- Block 3: Culture Charter -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <h3>3. Culture Charter</h3>
+                    </div>
+                    <p><strong>Behaviors you encourage define culture.</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-600);">Guides behaviour in tough situations. Promotes: Trust → Challenges → Accountability → Results.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;"><span class="tag">AI Created</span> Sample format available for reference</p>
+                </div>
+
+                <!-- Block 4: Symbols & Rituals -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🏆</div>
+                        <h3>4. Symbols & Rituals</h3>
+                    </div>
+                    <p><strong>Visible reinforcement of culture.</strong></p>
+                    <div class="grid grid-2" style="margin-top: 1rem; gap: 0.75rem;">
+                        <div style="text-align: center; padding: 0.5rem; background: var(--gray-50); border-radius: 6px;">
+                            <div style="font-size: 1.5rem;">👔</div>
+                            <div style="font-size: 0.75rem;">Uniforms</div>
+                        </div>
+                        <div style="text-align: center; padding: 0.5rem; background: var(--gray-50); border-radius: 6px;">
+                            <div style="font-size: 1.5rem;">🏢</div>
+                            <div style="font-size: 0.75rem;">Office Space</div>
+                        </div>
+                        <div style="text-align: center; padding: 0.5rem; background: var(--gray-50); border-radius: 6px;">
+                            <div style="font-size: 1.5rem;">🏅</div>
+                            <div style="font-size: 0.75rem;">Recognition Items</div>
+                        </div>
+                        <div style="text-align: center; padding: 0.5rem; background: var(--gray-50); border-radius: 6px;">
+                            <div style="font-size: 1.5rem;">🚗</div>
+                            <div style="font-size: 0.75rem;">Company Vehicles</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block 5: Rewards & Recognition -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎖️</div>
+                        <h3>5. Rewards & Recognition</h3>
+                    </div>
+                    <p><strong>Encouraging the right behaviors.</strong></p>
+                    <div style="margin-top: 1rem;">
+                        <div class="crm-feature"><span class="check">✓</span> Daily Recognition — Immediate feedback</div>
+                        <div class="crm-feature"><span class="check">✓</span> Weekly Highlights — Team acknowledgment</div>
+                        <div class="crm-feature"><span class="check">✓</span> Monthly Awards — Formal recognition</div>
+                        <div class="crm-feature"><span class="check">✓</span> Annual Celebration — Major milestone event</div>
+                    </div>
+                </div>
+
+                <!-- Block 6: Communication -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <h3>6. Communication</h3>
+                    </div>
+                    <p><strong>How leaders communicate with team.</strong></p>
+                    <div class="quote-box" style="margin-top: 1rem; padding: 1rem;">
+                        <p class="quote-text" style="font-size: 1rem; padding-left: 0;">"My father (head) was the last one to speak at the Tribe's gathering"</p>
+                        <p class="quote-author" style="padding-left: 0;">— Nelson Mandela</p>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--gray-600); margin-top: 0.5rem;">Leaders speak last — prioritize others' voices first. Change conversations to change culture.</p>
+                </div>
+
+                <!-- Block 7: Stories -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📖</div>
+                        <h3>7. Stories</h3>
+                    </div>
+                    <p><strong>Most effective way to shape behaviors.</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-600);">Stories make abstract values concrete. People relate through shared experiences. Small, achievable steps anyone can take.</p>
+                    <div class="chat-insight">
+                        <strong>Story Group:</strong> Join cbxit.in/storyg for real stories that inspire
+                    </div>
+                </div>
+
+                <!-- Block 8: Training -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📚</div>
+                        <h3>8. Training</h3>
+                    </div>
+                    <p><strong>Learn More to Earn More.</strong></p>
+                    <div class="grid grid-3" style="margin-top: 1rem; gap: 0.5rem;">
+                        <div style="text-align: center; padding: 0.75rem; background: var(--gray-900); color: var(--white); border-radius: 6px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--red);">33%</div>
+                            <div style="font-size: 0.7rem;">Income Growth</div>
+                        </div>
+                        <div style="text-align: center; padding: 0.75rem; background: var(--gray-900); color: var(--white); border-radius: 6px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--red);">87%</div>
+                            <div style="font-size: 0.7rem;">Innovation Rate</div>
+                        </div>
+                        <div style="text-align: center; padding: 0.75rem; background: var(--gray-900); color: var(--white); border-radius: 6px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--red);">5X</div>
+                            <div style="font-size: 0.7rem;">Growth Multiple</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rituals & Routines -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">🔄 Rituals & Routines</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Help shape company culture, foster a shared identity, and give employees a sense of belonging.</p>
+                <div class="grid grid-4">
+                    <div class="feature-box">
+                        <div class="icon">🤝</div>
+                        <h4>Team Huddles</h4>
+                        <p>Starting with stories and gratitude</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🍽️</div>
+                        <h4>Lunch & Learns</h4>
+                        <p>Combining meals with development</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🎉</div>
+                        <h4>Milestone Celebrations</h4>
+                        <p>Recognizing achievements</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🚶</div>
+                        <h4>Walking Meetings</h4>
+                        <p>Movement with collaboration</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Days -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">📅 Culture Moments to Celebrate</h3>
+                <div class="grid grid-3">
+                    <div class="feature-box">
+                        <div class="icon">🛕</div>
+                        <h4>Religious Activities</h4>
+                        <p>Celebrating together as a team</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🎂</div>
+                        <h4>Special Days</h4>
+                        <p>Birthdays, anniversaries</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">👋</div>
+                        <h4>Farewells & Joinings</h4>
+                        <p>Work anniversaries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FISH Philosophy Section -->
+        <div id="fish" class="section">
+            <div class="section-header">
+                <h2>🐟 The <span>FISH!</span> Philosophy</h2>
+                <p>Create a playful, positive work environment that energizes your team.</p>
+            </div>
+
+            <div class="quote-box">
+                <p class="quote-text">"Implement FISH philosophy: Play, Make Their Day, Be There, Choose Your Attitude. Create a playful, positive work environment."</p>
+                <p class="quote-author">— From the Recap Slide</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fish-box">
+                    <h4>🎮 PLAY</h4>
+                    <p>Have fun at work. When you love what you do, creativity and engagement follow naturally.</p>
+                </div>
+                <div class="fish-box">
+                    <h4>🎁 MAKE THEIR DAY</h4>
+                    <p>Small acts of kindness. Acknowledge colleagues and customers in meaningful ways.</p>
+                </div>
+                <div class="fish-box">
+                    <h4>👁️ BE THERE</h4>
+                    <p>Be present and engaged. Give your full attention to whoever you're with.</p>
+                </div>
+                <div class="fish-box">
+                    <h4>😊 CHOOSE YOUR ATTITUDE</h4>
+                    <p>You control your mindset. Choose positivity even in challenging situations.</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">📺 Video Shown: Pike Place Fish Market</h3>
+                <p style="color: var(--gray-600); margin-bottom: 1rem;">The famous Seattle fish market where workers turned a messy, smelly job into a world-famous attraction through attitude and culture.</p>
+                <div class="chat-insight">
+                    <strong>Video Link Shared:</strong> <a href="https://youtu.be/Cu9wkZj7n4k" target="_blank" style="color: var(--red);">youtu.be/Cu9wkZj7n4k</a>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">🧠 Leaders' Vocabulary</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Change conversations to change culture. Use these words consistently:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <span class="participant-tag" style="background: #DCFCE7; border-color: #22C55E;">✨ Appreciate</span>
+                    <span class="participant-tag" style="background: #DCFCE7; border-color: #22C55E;">👏 Acknowledge</span>
+                    <span class="participant-tag" style="background: #DCFCE7; border-color: #22C55E;">💪 Encourage</span>
+                    <span class="participant-tag" style="background: #DCFCE7; border-color: #22C55E;">🤝 Support</span>
+                    <span class="participant-tag" style="background: #DCFCE7; border-color: #22C55E;">🎯 Empower</span>
+                </div>
+            </div>
+
+            <!-- Trust Matrix -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">📊 Trust & Performance Matrix</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Aim for high-trust, high-performance. The goal is to build teams that deliver results while trusting each other completely.</p>
+                <div class="grid grid-2">
+                    <div style="padding: 1rem; background: var(--gray-50); border-radius: 8px; text-align: center;">
+                        <p style="font-weight: bold; color: var(--red);">High Trust + High Performance</p>
+                        <p style="font-size: 0.85rem; color: var(--gray-600);">= Dream Team 🌟</p>
+                    </div>
+                    <div style="padding: 1rem; background: var(--gray-50); border-radius: 8px; text-align: center;">
+                        <p style="font-weight: bold;">High Trust + Low Performance</p>
+                        <p style="font-size: 0.85rem; color: var(--gray-600);">= Coach them up</p>
+                    </div>
+                    <div style="padding: 1rem; background: var(--gray-50); border-radius: 8px; text-align: center;">
+                        <p style="font-weight: bold;">Low Trust + High Performance</p>
+                        <p style="font-size: 0.85rem; color: var(--gray-600);">= Dangerous. Fix trust first.</p>
+                    </div>
+                    <div style="padding: 1rem; background: var(--gray-50); border-radius: 8px; text-align: center;">
+                        <p style="font-weight: bold; color: var(--gray-400);">Low Trust + Low Performance</p>
+                        <p style="font-size: 0.85rem; color: var(--gray-600);">= Time to move on</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stories Section -->
+        <div id="stories" class="section">
+            <div class="section-header">
+                <h2>Build Culture Through <span>Stories</span></h2>
+                <p>Real Stories. Real Impact. The most effective way to shape behaviors.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📖</div>
+                        <h3>Power of Storytelling</h3>
+                    </div>
+                    <div class="block">
+                        <h4>🎭 Behavior Influence</h4>
+                        <p>Most effective way to shape actions in your team</p>
+                    </div>
+                    <div class="block">
+                        <h4>❤️ Emotional Connection</h4>
+                        <p>People relate through shared experiences</p>
+                    </div>
+                    <div class="block">
+                        <h4>💎 Value Reinforcement</h4>
+                        <p>Stories make abstract values concrete</p>
+                    </div>
+                    <div class="block">
+                        <h4>👣 Actionable Examples</h4>
+                        <p>Small, achievable steps anyone can take</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🌟</div>
+                        <h3>CEOITBOX Case Study</h3>
+                    </div>
+                    <p style="margin-bottom: 1rem; color: var(--gray-600);">"Be loyal to earn loyalty" — How CEOITBOX built culture:</p>
+                    <div class="crm-feature"><span class="check">✓</span> Crisis Loyalty — No salary cuts during pandemic</div>
+                    <div class="crm-feature"><span class="check">✓</span> Flexible Roles — Adapting to employee interests</div>
+                    <div class="crm-feature"><span class="check">✓</span> Recognition — Constant recognition of good work</div>
+                    <div class="crm-feature"><span class="check">✓</span> Transparent Policies — Employee-friendly approach</div>
+                    <div class="crm-feature"><span class="check">✓</span> Regular Feedback — Daily, weekly, monthly reviews</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>📱 Join the Story Group</h3>
+                <p style="font-size: 1.25rem; margin-top: 0.5rem;"><strong>cbxit.in/storyg</strong></p>
+                <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 0.5rem;">Real stories shared by Sanjeev Jain and the community</p>
+            </div>
+
+            <!-- Participant Insight -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">💬 From the Live Chat</h3>
+                <div class="chat-insight">
+                    <strong>Neeraj Jain:</strong> "during covid I was blessed with best staff, they kept on working with me at 25% salary due zero sale" — Proof that culture and loyalty go both ways.
+                </div>
+                <div class="chat-insight">
+                    <strong>Avishek Bose (replying to Dharamvir Singh about communicating with boss):</strong> "I used to complain a lot during my first job back in 2005. A mentor told me 'If you are running the rat race do it with a smile'. It stuck with me ever since. Each one of us need to realize the energy we are projecting and its reaction."
+                </div>
+            </div>
+        </div>
+
+        <!-- Vibe Coding Section -->
+        <div id="vibe" class="section">
+            <div class="section-header">
+                <h2>💻 <span>Vibe Coding</span> — Idea to App</h2>
+                <p>Create ₹ Lakhs-Worth Apps Using the Power of AI. No coding experience required!</p>
+            </div>
+
+            <div class="quote-box">
+                <p class="quote-text">"This is like Google Form on steroids."</p>
+                <p class="quote-author">— Shivam Rai, 3Star Projects · Reaction to CEOITBOX Flow Demo</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3>Apps Created Live in Session</h3>
+                    </div>
+                    <div class="block">
+                        <h4>📍 GPS Attendance</h4>
+                        <p>Selfie + GPS location for sales team tracking. Theme: Red, Black, White.</p>
+                    </div>
+                    <div class="block">
+                        <h4>📇 Visiting Card Scanner</h4>
+                        <p>AI-powered visiting card reader that creates contacts instantly.</p>
+                    </div>
+                    <div class="block">
+                        <h4>📊 Competitor Analysis Tool</h4>
+                        <p>SME Strategic Pulse for competitive intelligence.</p>
+                    </div>
+                    <div class="block">
+                        <h4>🤖 AI Chatbot</h4>
+                        <p>Custom HR Policy Bot for answering employee queries.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💡</div>
+                        <h3>What Participants Want to Build</h3>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--gray-600); margin-bottom: 1rem;">From the live chat during session:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span class="participant-tag">📋 Production Report</span>
+                        <span class="participant-tag">🎁 Incentive Calculator</span>
+                        <span class="participant-tag">👤 Employee Directory</span>
+                        <span class="participant-tag">💰 Financial Dashboard</span>
+                        <span class="participant-tag">📦 Store Inventory</span>
+                        <span class="participant-tag">💳 Payment Reminder</span>
+                        <span class="participant-tag">🚚 Transport Tracker</span>
+                        <span class="participant-tag">📝 BOQ & Quotes</span>
+                        <span class="participant-tag">📧 Lead Capture</span>
+                        <span class="participant-tag">📊 ROI Calculator</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Replit Access -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <div class="card-icon">🔑</div>
+                    <h3>Replit Subscription Access</h3>
+                </div>
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Each company will receive one Replit access for vibe coding projects.</p>
+                <div class="highlight-box" style="margin: 1rem 0;">
+                    <p style="font-weight: bold; margin-bottom: 0.5rem;">📋 Register at</p>
+                    <p style="font-size: 1.5rem; font-family: 'Bebas Neue', sans-serif;"><a href="https://cbxit.in/replitsub" target="_blank" style="color: var(--red);">cbxit.in/replitsub</a></p>
+                    <p style="font-size: 0.8rem; color: var(--gray-600); margin-top: 0.5rem;">Use a common company email (not personal) that can be accessed by your team</p>
+                </div>
+            </div>
+
+            <!-- Tools Demo -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">🛠️ Tools & Apps Demonstrated</h3>
+                <div class="grid grid-3">
+                    <a href="https://cbxsujit.github.io/gpsattendance/" target="_blank" class="link-card">
+                        <span class="icon">📍</span>
+                        <span class="text">
+                            <span class="title">GPS Attendance</span>
+                            <span class="url">cbxsujit.github.io/gpsattendance</span>
+                        </span>
+                    </a>
+                    <a href="https://cbxsujit.github.io/lead-saathi/" target="_blank" class="link-card">
+                        <span class="icon">📇</span>
+                        <span class="text">
+                            <span class="title">Lead Saathi</span>
+                            <span class="url">cbxsujit.github.io/lead-saathi</span>
+                        </span>
+                    </a>
+                    <a href="https://core-values-creator-890454934594.us-west1.run.app" target="_blank" class="link-card">
+                        <span class="icon">💎</span>
+                        <span class="text">
+                            <span class="title">Core Values Creator</span>
+                            <span class="url">AI-powered generator</span>
+                        </span>
+                    </a>
+                    <a href="https://purpose-master-890454934594.us-west1.run.app" target="_blank" class="link-card">
+                        <span class="icon">🎯</span>
+                        <span class="text">
+                            <span class="title">Purpose Creator</span>
+                            <span class="url">AI-powered generator</span>
+                        </span>
+                    </a>
+                    <a href="https://hr-ai-policy-bot-890454934594.us-west1.run.app" target="_blank" class="link-card">
+                        <span class="icon">🤖</span>
+                        <span class="text">
+                            <span class="title">HR Policy Bot</span>
+                            <span class="url">AI chatbot for HR</span>
+                        </span>
+                    </a>
+                    <a href="https://sme-strategic-pulse-competitor-battlecard-890454934594.us-west1.run.app" target="_blank" class="link-card">
+                        <span class="icon">📊</span>
+                        <span class="text">
+                            <span class="title">Competitor Analysis</span>
+                            <span class="url">SME Strategic Pulse</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Claude Artifacts -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">🎨 Claude Public Artifacts (Shared Live)</h3>
+                <p style="font-size: 0.85rem; color: var(--gray-600); margin-bottom: 1rem;">Created in real-time during the session:</p>
+                <div class="crm-feature"><span class="check">🔗</span> <a href="https://claude.ai/public/artifacts/2f5ad752-47b6-452d-9691-e0aaa3fceb34" target="_blank" style="color: var(--red);">Artifact 1</a> — First live demo</div>
+                <div class="crm-feature"><span class="check">🔗</span> <a href="https://claude.ai/public/artifacts/1e655772-79a0-42e9-86e8-7c6119d7d1b6" target="_blank" style="color: var(--red);">Artifact 2</a> — Second creation</div>
+                <div class="chat-insight">
+                    <strong>Bipin Kumar:</strong> Created his own artifacts live! — <a href="https://claude.ai/public/artifacts/a6bfcd78-81a7-4741-9cb3-8ffbf962c589" target="_blank" style="color: var(--red);">His Artifact 1</a> | <a href="https://claude.ai/public/artifacts/6ab22674-5dd3-4a85-b9aa-91b85aca0f2a" target="_blank" style="color: var(--red);">His Artifact 2</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRM Preview Section -->
+        <div id="crm" class="section">
+            <div class="section-header">
+                <h2>📊 <span>CRM</span> Preview — SalesSphere</h2>
+                <p>The upcoming CRM that will replace Zoho for MBAI participants. Coming in the following weeks.</p>
+            </div>
+
+            <div class="quote-box">
+                <p class="quote-text">"This can replace Zoho CRM"</p>
+                <p class="quote-author">— Karan Gupta, Live Chat</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📱</div>
+                        <h3>CRM Features Previewed</h3>
+                    </div>
+                    <div class="crm-feature"><span class="check">✓</span> Mobile-friendly interface</div>
+                    <div class="crm-feature"><span class="check">✓</span> Visiting card scanner & lead capture</div>
+                    <div class="crm-feature"><span class="check">✓</span> WhatsApp integration (Official API)</div>
+                    <div class="crm-feature"><span class="check">✓</span> Campaign management & auto-messages</div>
+                    <div class="crm-feature"><span class="check">✓</span> Birthday/Anniversary auto-greetings</div>
+                    <div class="crm-feature"><span class="check">✓</span> Lead nurturing workflows</div>
+                    <div class="crm-feature"><span class="check">✓</span> CSV data import from existing CRM</div>
+                    <div class="crm-feature"><span class="check">✓</span> Template message selection</div>
+                    <div class="crm-feature"><span class="check">✓</span> Unlimited users (No user limit)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <h3>Q&A from Session</h3>
+                    </div>
+                    <div class="accordion-item open">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Is there any user limit for CRM?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <strong>Avishek Bose:</strong> No user limit.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Is it connected to WhatsApp?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <strong>Avishek Bose:</strong> Yes. Official WhatsApp API is recommended.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Can we import existing CRM data?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <strong>Avishek Bose:</strong> Yes, we have CSV upload.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Will we get HRMS too?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <strong>Avishek Bose:</strong> Will show you now (demonstrated in session).
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Can HRMS module be customized?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <strong>Avishek Bose:</strong> Yes and No. Modules are standardized, but if you have a global business concern not addressed, we take it as a suggestion. Or you can create a copy of our tool and add customizations. With AI, almost everything is possible.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto Document Generator -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">📄 Auto Document Generator</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Forms to Documents — Automated distribution — Organized storage.</p>
+                
+                <div class="grid grid-4">
+                    <div class="feature-box">
+                        <div class="icon">📝</div>
+                        <h4>Generate from Forms</h4>
+                        <p>Fill Google Form → Auto-create document</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">✨</div>
+                        <h4>Auto-Populate</h4>
+                        <p>Templates fill with form data automatically</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">📤</div>
+                        <h4>Auto-Distribution</h4>
+                        <p>Send via Email or WhatsApp to recipients</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">📁</div>
+                        <h4>Organized Storage</h4>
+                        <p>Store in designated folders with MIS</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <h4 style="font-family: 'Bebas Neue', sans-serif; margin-bottom: 1rem;">Use Cases:</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span class="participant-tag" style="background: var(--gray-900); color: var(--white);">🎟️ Vouchers & Tickets</span>
+                        <span class="participant-tag" style="background: var(--gray-900); color: var(--white);">🧾 Invoices & Quotations</span>
+                        <span class="participant-tag" style="background: var(--gray-900); color: var(--white);">✉️ Letters & Contracts</span>
+                        <span class="participant-tag" style="background: var(--gray-900); color: var(--white);">📊 Quality Control Reports</span>
+                        <span class="participant-tag" style="background: var(--gray-900); color: var(--white);">🎂 Birthday Messages</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Reactions -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem;">🔥 Live Chat Reactions</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <span class="participant-tag" style="background: #DCFCE7;">"Crazyyyy" — Krish More</span>
+                    <span class="participant-tag" style="background: #DCFCE7;">"its superb" — Anuj Sharma</span>
+                    <span class="participant-tag" style="background: #DCFCE7;">"Yes very good" — Harsh Juneja</span>
+                    <span class="participant-tag" style="background: #DCFCE7;">"impessive" — Sanib Khan</span>
+                    <span class="participant-tag" style="background: #DCFCE7;">"this is fantastic" — Sachin Mane</span>
+                    <span class="participant-tag" style="background: #DCFCE7;">"mindblowing" — Sachin Mane</span>
+                    <span class="participant-tag" style="background: #DCFCE7;">"ohhhhhhh fantastic very excited" — Sachin Mane</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Section -->
+        <div id="actions" class="section">
+            <div class="section-header">
+                <h2>✅ Your <span>Action Items</span></h2>
+                <p>Do these before the next session. Implementation is everything.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem; color: var(--red);">🔥 Culture Actions</h3>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Define or Refine Your Purpose</strong>
+                            <span>Use Purpose Creator tool. Test with the 60-second rule.</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Create Core Values</strong>
+                            <span>Use Core Values Creator. Make them memorable (like STRIDE).</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Start One Ritual</strong>
+                            <span>Team huddle, lunch & learn, or walking meeting. Pick one.</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Implement FISH Philosophy</strong>
+                            <span>Share the video with your team. Discuss how to apply.</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Join Story Group</strong>
+                            <span>cbxit.in/storyg — Get inspired by real stories.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; margin-bottom: 1rem; color: var(--red);">💻 Tech Actions</h3>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Register for Replit Access</strong>
+                            <span>cbxit.in/replitsub — Use company email.</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Try One Tool</strong>
+                            <span>GPS Attendance, Lead Saathi, or any tool shown today.</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Identify Your First App</strong>
+                            <span>What process would you like to automate? Write it down.</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Try Claude Artifacts</strong>
+                            <span>Create something simple using AI. Experiment!</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-checkbox"></div>
+                        <div class="action-text">
+                            <strong>Access ai.ceoitbox.com</strong>
+                            <span>Walkthrough coming soon. Get familiar with the interface.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Links -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">🔗 Important Links</h3>
+                <div class="grid grid-3">
+                    <a href="https://compass.ceoitbox.com" target="_blank" class="link-card">
+                        <span class="icon">🧭</span>
+                        <span class="text">
+                            <span class="title">Business Compass</span>
+                            <span class="url">compass.ceoitbox.com</span>
+                        </span>
+                    </a>
+                    <a href="https://life.ceoitbox.com" target="_blank" class="link-card">
+                        <span class="icon">🌟</span>
+                        <span class="text">
+                            <span class="title">Life Compass</span>
+                            <span class="url">life.ceoitbox.com</span>
+                        </span>
+                    </a>
+                    <a href="https://flow.ceoitbox.com" target="_blank" class="link-card">
+                        <span class="icon">⚡</span>
+                        <span class="text">
+                            <span class="title">CEOITBOX Flow</span>
+                            <span class="url">flow.ceoitbox.com</span>
+                        </span>
+                    </a>
+                    <a href="https://learn.ceoitbox.com" target="_blank" class="link-card">
+                        <span class="icon">📚</span>
+                        <span class="text">
+                            <span class="title">Learning Portal</span>
+                            <span class="url">learn.ceoitbox.com</span>
+                        </span>
+                    </a>
+                    <a href="https://help.ceoitbox.com" target="_blank" class="link-card">
+                        <span class="icon">🆘</span>
+                        <span class="text">
+                            <span class="title">Helpdesk</span>
+                            <span class="url">help.ceoitbox.com</span>
+                        </span>
+                    </a>
+                    <a href="https://cbxit.in/revcbx" target="_blank" class="link-card">
+                        <span class="icon">⭐</span>
+                        <span class="text">
+                            <span class="title">Give Review</span>
+                            <span class="url">cbxit.in/revcbx</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Refer & Win -->
+            <div class="highlight-box" style="margin-top: 1.5rem;">
+                <h3>🎁 Refer & Win</h3>
+                <p style="font-size: 1.5rem; margin-top: 0.5rem;"><strong>cbxit.in/referus</strong></p>
+                <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 0.5rem;">Top 3 participants will win an amazing prize!</p>
+            </div>
+
+            <!-- Key Wisdom -->
+            <div class="card" style="margin-top: 1.5rem; background: var(--gray-900); color: var(--white);">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--red);">💎 Key Wisdom from Day 4</h3>
+                <div class="grid grid-2" style="gap: 1rem;">
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <p style="font-style: italic; font-size: 0.9rem;">"Culture is the ultimate USP. People can copy everything else."</p>
+                    </div>
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <p style="font-style: italic; font-size: 0.9rem;">"You don't rise to level of goals, you fall to level of systems."</p>
+                    </div>
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <p style="font-style: italic; font-size: 0.9rem;">"Leaders speak last — prioritize others' voices first."</p>
+                    </div>
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <p style="font-style: italic; font-size: 0.9rem;">"Be loyal to earn loyalty."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Session -->
+            <div class="highlight-box" style="margin-top: 1.5rem; background: var(--red); border-color: var(--red);">
+                <h3 style="color: var(--white);">📅 Next Session</h3>
+                <p style="font-size: 2rem; color: var(--white); margin-top: 0.5rem;"><strong>26 February 2026</strong></p>
+                <p style="color: rgba(255,255,255,0.9); margin-top: 0.5rem;">Zoom | 9:30 AM onwards</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">CEOITBOX</div>
+        <p>MBAI — Master Business with AI · Batch 36 · Day 4 · 19 February 2026</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem;">
+            <span class="participant-tag" style="background: transparent; border-color: var(--gray-700); color: var(--gray-500);">Culture Building</span>
+            <span class="participant-tag" style="background: transparent; border-color: var(--gray-700); color: var(--gray-500);">FISH Philosophy</span>
+            <span class="participant-tag" style="background: transparent; border-color: var(--gray-700); color: var(--gray-500);">Vibe Coding</span>
+            <span class="participant-tag" style="background: transparent; border-color: var(--gray-700); color: var(--gray-500);">CRM Preview</span>
+        </div>
+        <p style="margin-top: 1rem;">© 2026 CEOITBOX Tech Services LLP · All materials protected under Indian Copyright Act 1957</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Scroll to top of main content
+            window.scrollTo({ top: document.querySelector('.main').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            item.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
